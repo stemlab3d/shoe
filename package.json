@@ -11,7 +11,10 @@
     "dev:cloudflare": "wrangler pages dev dist --ip 127.0.0.1 --port 8788",
     "deploy": "wrangler pages deploy dist",
     "format:check": "prettier --check src functions tests scripts *.ts *.json",
-    "test": "tsx --test functions/api/inquiry.test.ts tests/content.test.ts",
+    "test": "tsx --test functions/api/inquiry.test.ts tests/content.test.ts tests/seo.test.ts tests/geo-content.test.ts tests/publishing.test.mjs",
+    "seo:audit": "node scripts/audit-seo.mjs",
+    "seo:audit:live": "node scripts/audit-seo.mjs --live",
+    "seo:indexnow": "node scripts/indexnow.mjs",
     "test:e2e": "playwright test",
     "check": "npm run test && npm run build && npm run test:e2e"
   },

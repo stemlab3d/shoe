@@ -9,6 +9,11 @@ import {
   categoryName,
   productName,
   supplierFor,
+  publishedProducts,
+  publishedManufacturers,
+  catalogueProducts,
+  catalogueManufacturers,
+  catalogueBrands,
   site,
   type Category,
   type Product,
@@ -30,6 +35,8 @@ import {
 import { InquiryForm } from './InquiryForm';
 
 function Home({ locale }: { locale: Locale }) {
+  const approvedProducts = publishedProducts(locale);
+  const approvedManufacturers = publishedManufacturers(locale);
   return (
     <>
       <section className="hero container">
@@ -38,15 +45,15 @@ function Home({ locale }: { locale: Locale }) {
             <span className="eyebrow-line" />
             {t(locale, 'eyebrow')}
           </p>
-          <h1>{t(locale, 'heroTitle')}</h1>
-          <p className="hero-description">{t(locale, 'heroDescription')}</p>
+          <h1>{t(locale, 'sourcingHeading')}</h1>
+          <p className="hero-description">{t(locale, 'sourcingIntro')}</p>
           <div className="hero-buttons">
-            <a className="button" href={url(locale, 'products')}>
-              {t(locale, 'exploreProducts')}
+            <a className="button" href={url(locale, 'news')}>
+              {t(locale, 'procurementGuide')}
               <Icon size={18} />
             </a>
-            <a className="text-link" href={url(locale, 'manufacturers')}>
-              {t(locale, 'findManufacturers')}
+            <a className="text-link" href={url(locale, 'oem')}>
+              {t(locale, 'oem')}
               <Icon size={18} />
             </a>
           </div>
@@ -54,24 +61,25 @@ function Home({ locale }: { locale: Locale }) {
             <span className="fine-star">✳</span>
             <span>{t(locale, 'heroCaption')}</span>
           </div>
+          <p className="image-note">{t(locale, 'editorialImageNote')}</p>
         </div>
         <div className="hero-visual">
           <img
             className="hero-photo"
             src="/images/heels.jpg"
-            alt={productName(locale, products[0])}
+            alt={t(locale, 'editorialImageNote')}
             width="1200"
             height="800"
             fetchPriority="high"
           />
           <div className="hero-image-label">
             <span>THE FOOTWEAR EDIT</span>
-            <span>01 / 06</span>
+            <span>EDITORIAL</span>
           </div>
-          <a className="hero-caption-card" href={url(locale, 'products/epure-01')}>
+          <a className="hero-caption-card" href={url(locale, 'oem')}>
             <div>
-              <span>{t(locale, 'featured')}</span>
-              <strong>Épure</strong>
+              <span>{t(locale, 'procurementGuide')}</span>
+              <strong>{t(locale, 'oem')}</strong>
             </div>
             <span className="round-arrow">
               <Icon />
@@ -98,26 +106,49 @@ function Home({ locale }: { locale: Locale }) {
           ))}
         </div>
       </div>
-      <section className="section container">
-        <SectionHeading
-          locale={locale}
-          eyebrow="THE COLLECTION"
-          title={t(locale, 'collectionTitle')}
-          description={t(locale, 'collectionDescription')}
-          href={url(locale, 'products')}
-          link={t(locale, 'exploreProducts')}
-        />
-        <CategoryTabs
-          locale={locale}
-          active=""
-          onSelect={(id) => window.location.assign(url(locale, id ? `products/${id}` : 'products'))}
-        />
-        <div className="product-grid home-products">
-          {products.map((p) => (
-            <ProductCard key={p.id} product={p} locale={locale} />
-          ))}
-        </div>
-      </section>
+      {approvedProducts.length > 0 ? (
+        <section className="section container">
+          <SectionHeading
+            locale={locale}
+            eyebrow="THE COLLECTION"
+            title={t(locale, 'collectionTitle')}
+            description={t(locale, 'collectionDescription')}
+            href={url(locale, 'products')}
+            link={t(locale, 'exploreProducts')}
+          />
+          <CategoryTabs
+            locale={locale}
+            active=""
+            onSelect={(id) =>
+              window.location.assign(url(locale, id ? `products/${id}` : 'products'))
+            }
+          />
+          <div className="product-grid home-products">
+            {approvedProducts.map((p) => (
+              <ProductCard key={p.id} product={p} locale={locale} />
+            ))}
+          </div>
+        </section>
+      ) : (
+        <section className="section container">
+          <SectionHeading
+            locale={locale}
+            title={t(locale, 'sourcingChecklistTitle')}
+            description={t(locale, 'sourcingChecklistIntro')}
+            href={url(locale, 'oem')}
+            link={t(locale, 'oem')}
+          />
+          <div className="service-grid">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i}>
+                <span className="service-number">0{i}</span>
+                <h3>{t(locale, `oemStep${i}` as TranslationKey)}</h3>
+                <p>{t(locale, `oemStep${i}Body` as TranslationKey)}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       <section className="craft-section">
         <div className="container craft-grid">
           <div className="craft-images">
@@ -144,6 +175,7 @@ function Home({ locale }: { locale: Locale }) {
             <p className="eyebrow">ROOTED IN HUIDONG</p>
             <h2>{t(locale, 'craftTitle')}</h2>
             <p>{t(locale, 'craftDescription')}</p>
+            <p className="image-note">{t(locale, 'editorialImageNote')}</p>
             <a className="text-link" href={url(locale, 'about')}>
               {t(locale, 'craftLink')}
               <Icon />
@@ -154,21 +186,25 @@ function Home({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
-      <section className="section container">
-        <SectionHeading
-          locale={locale}
-          eyebrow="THE PEOPLE BEHIND THE PRODUCT"
-          title={t(locale, 'manufacturersTitle')}
-          description={t(locale, 'manufacturersDescription')}
-          href={url(locale, 'manufacturers')}
-          link={t(locale, 'findManufacturers')}
-        />
-        <div className="supplier-grid">
-          {manufacturers.map((m) => (
-            <SupplierCard key={m.id} supplier={m} locale={locale} />
-          ))}
-        </div>
-      </section>
+      {approvedManufacturers.length > 0 ? (
+        <section className="section container">
+          <SectionHeading
+            locale={locale}
+            eyebrow="THE PEOPLE BEHIND THE PRODUCT"
+            title={t(locale, 'manufacturersTitle')}
+            description={t(locale, 'manufacturersDescription')}
+            href={url(locale, 'manufacturers')}
+            link={t(locale, 'findManufacturers')}
+          />
+          <div className="supplier-grid">
+            {approvedManufacturers.map((m) => (
+              <SupplierCard key={m.id} supplier={m} locale={locale} />
+            ))}
+          </div>
+        </section>
+      ) : (
+        <CatalogueNotice locale={locale} />
+      )}
       <InquiryBanner locale={locale} />
       <section className="section container">
         <SectionHeading
@@ -178,12 +214,27 @@ function Home({ locale }: { locale: Locale }) {
           href={url(locale, 'news')}
         />
         <div className="article-grid">
-          {articles.map((a) => (
-            <ArticleCard key={a.id} article={a} locale={locale} />
-          ))}
+          {articles
+            .filter((a) => a.approved)
+            .slice(0, 3)
+            .map((a) => (
+              <ArticleCard key={a.id} article={a} locale={locale} />
+            ))}
         </div>
       </section>
     </>
+  );
+}
+
+function CatalogueNotice({ locale }: { locale: Locale }) {
+  return (
+    <section className="container catalogue-notice">
+      <p>{t(locale, 'catalogueStatus')}</p>
+      <a className="text-link" href={url(locale, 'manufacturers')}>
+        {t(locale, 'demoCatalogue')}
+        <Icon />
+      </a>
+    </section>
   );
 }
 
@@ -283,7 +334,7 @@ export function ProductListing({
   const { filters: f, update, clear } = useFilters(initialCategory);
   const [limit, setLimit] = useState(6);
   useEffect(() => setLimit(6), [f.q, f.category, f.brand, f.manufacturer]);
-  const matches = products.filter(
+  const matches = catalogueProducts(locale).filter(
     (p) =>
       (!f.category || p.category === f.category) &&
       (!f.manufacturer || p.manufacturerId === f.manufacturer) &&
@@ -297,7 +348,11 @@ export function ProductListing({
       <PageIntro
         locale={locale}
         eyebrow="THE COLLECTION"
-        title={t(locale, 'products')}
+        title={
+          initialCategory
+            ? categoryName(locale, initialCategory as Category)
+            : t(locale, 'products')
+        }
         description={t(locale, 'productsIntro')}
       />
       <section className="container listing-section">
@@ -324,7 +379,7 @@ export function ProductListing({
             onChange={(e) => update({ manufacturer: e.target.value })}
           >
             <option value="">{t(locale, 'allManufacturers')}</option>
-            {manufacturers.map((m) => (
+            {catalogueManufacturers(locale).map((m) => (
               <option key={m.id} value={m.id}>
                 {m.name}
               </option>
@@ -336,7 +391,7 @@ export function ProductListing({
             onChange={(e) => update({ brand: e.target.value })}
           >
             <option value="">{t(locale, 'allBrands')}</option>
-            {brands.map((b) => (
+            {catalogueBrands(locale).map((b) => (
               <option key={b.id} value={b.id}>
                 {b.name}
               </option>
@@ -535,7 +590,13 @@ function ProductDetail({ product: p, locale }: { product: Product; locale: Local
         />
         <div className="product-grid">
           {products
-            .filter((item) => item.id !== p.id)
+            .filter(
+              (item) =>
+                item.id !== p.id &&
+                (p.demo
+                  ? item.demo
+                  : publishedProducts(locale).some((approved) => approved.id === item.id)),
+            )
             .slice(0, 3)
             .map((item) => (
               <ProductCard key={item.id} product={item} locale={locale} />
@@ -548,7 +609,7 @@ function ProductDetail({ product: p, locale }: { product: Product; locale: Local
 
 function ManufacturerListing({ locale }: { locale: Locale }) {
   const { filters: f, update, clear } = useFilters();
-  const matches = manufacturers.filter(
+  const matches = catalogueManufacturers(locale).filter(
     (m) =>
       m.name.toLowerCase().includes(f.q.toLowerCase()) &&
       (!f.category || m.categories.includes(f.category as Category)) &&
@@ -695,7 +756,13 @@ function ManufacturerDetail({ locale, supplier: m }: { locale: Locale; supplier:
         />
         <div className="product-grid">
           {products
-            .filter((p) => p.manufacturerId === m.id)
+            .filter(
+              (p) =>
+                p.manufacturerId === m.id &&
+                (m.demo
+                  ? p.demo
+                  : publishedProducts(locale).some((approved) => approved.id === p.id)),
+            )
             .map((p) => (
               <ProductCard key={p.id} product={p} locale={locale} />
             ))}
@@ -704,7 +771,13 @@ function ManufacturerDetail({ locale, supplier: m }: { locale: Locale; supplier:
           <div className="brand-associations">
             <h3>{t(locale, 'brands')}</h3>
             {brands
-              .filter((b) => b.manufacturerId === m.id)
+              .filter(
+                (b) =>
+                  b.manufacturerId === m.id &&
+                  (m.demo
+                    ? b.demo
+                    : catalogueBrands(locale).some((approved) => approved.id === b.id)),
+              )
               .map((b) => (
                 <a className="text-link" href={url(locale, `brands/${b.id}`)} key={b.id}>
                   {b.name}
@@ -735,7 +808,7 @@ function Brands({ locale, id }: { locale: Locale; id?: string }) {
           <div>
             <p className="eyebrow">{t(locale, 'manufacturer')}</p>
             <h2>{supplier.name}</h2>
-            <p>{t(locale, 'illustrativeNotice')}</p>
+            {brand.demo && <p>{t(locale, 'illustrativeNotice')}</p>}
             <a className="text-link" href={url(locale, `manufacturers/${supplier.id}`)}>
               {t(locale, 'viewCompany')}
               <Icon />
@@ -746,7 +819,13 @@ function Brands({ locale, id }: { locale: Locale; id?: string }) {
           <SectionHeading locale={locale} title={t(locale, 'products')} />
           <div className="product-grid">
             {products
-              .filter((p) => p.brandId === brand.id)
+              .filter(
+                (p) =>
+                  p.brandId === brand.id &&
+                  (brand.demo
+                    ? p.demo
+                    : publishedProducts(locale).some((approved) => approved.id === p.id)),
+              )
               .map((p) => (
                 <ProductCard key={p.id} product={p} locale={locale} />
               ))}
@@ -764,7 +843,7 @@ function Brands({ locale, id }: { locale: Locale; id?: string }) {
         description={t(locale, 'brandsIntro')}
       />
       <div className="container brands-grid">
-        {brands.map((b) => (
+        {catalogueBrands(locale).map((b) => (
           <article className="brand-card" key={b.id}>
             <a href={url(locale, `brands/${b.id}`)}>
               <img src={b.image} alt={b.name} width="800" height="600" />
@@ -807,6 +886,7 @@ function About({ locale }: { locale: Locale }) {
           <p className="eyebrow">DESIGN · DEVELOPMENT · CONNECTION</p>
           <h2>{t(locale, 'craftTitle')}</h2>
           <p>{t(locale, 'aboutBody')}</p>
+          <p className="image-note">{t(locale, 'editorialImageNote')}</p>
           <p>{t(locale, 'craftDescription')}</p>
           <a className="text-link" href={url(locale, 'manufacturers')}>
             {t(locale, 'findManufacturers')}
@@ -837,6 +917,7 @@ function About({ locale }: { locale: Locale }) {
   );
 }
 function Oem({ locale }: { locale: Locale }) {
+  const approvedManufacturers = publishedManufacturers(locale);
   return (
     <>
       <PageIntro
@@ -861,6 +942,7 @@ function Oem({ locale }: { locale: Locale }) {
           </a>
         </div>
       </section>
+      <p className="container image-note">{t(locale, 'editorialImageNote')}</p>
       <section className="section container">
         <div className="service-grid">
           {[1, 2, 3, 4].map((i) => (
@@ -872,22 +954,27 @@ function Oem({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
-      <section className="section container section-no-top">
-        <SectionHeading
-          locale={locale}
-          title={t(locale, 'manufacturersTitle')}
-          description={t(locale, 'manufacturersDescription')}
-        />
-        <div className="supplier-grid">
-          {manufacturers.map((m) => (
-            <SupplierCard key={m.id} supplier={m} locale={locale} />
-          ))}
-        </div>
-      </section>
+      {approvedManufacturers.length > 0 ? (
+        <section className="section container section-no-top">
+          <SectionHeading
+            locale={locale}
+            title={t(locale, 'manufacturersTitle')}
+            description={t(locale, 'manufacturersDescription')}
+          />
+          <div className="supplier-grid">
+            {approvedManufacturers.map((m) => (
+              <SupplierCard key={m.id} supplier={m} locale={locale} />
+            ))}
+          </div>
+        </section>
+      ) : (
+        <CatalogueNotice locale={locale} />
+      )}
     </>
   );
 }
 function News({ locale, id }: { locale: Locale; id?: string }) {
+  const [copied, setCopied] = useState(false);
   const article = articles.find((a) => a.id === id);
   if (id && !article) return <NotFound locale={locale} />;
   if (article)
@@ -906,6 +993,15 @@ function News({ locale, id }: { locale: Locale; id?: string }) {
             {article.category} <time dateTime={article.date}>{article.date}</time>
           </p>
           <h1>{article.title}</h1>
+          <p className="article-byline">
+            {article.author}
+            {article.updatedAt && (
+              <>
+                {' '}
+                · Updated <time dateTime={article.updatedAt}>{article.updatedAt}</time>
+              </>
+            )}
+          </p>
           <p className="article-lede">{article.intro}</p>
           <img
             className="article-hero"
@@ -914,11 +1010,105 @@ function News({ locale, id }: { locale: Locale; id?: string }) {
             width="1200"
             height="700"
           />
+          <p className="image-note">{t(locale, 'editorialImageNote')}</p>
           <div className="article-body">
             {article.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
+            {article.sections?.map((section) => (
+              <section className="guide-section" key={section.heading}>
+                <h2>{section.heading}</h2>
+                <p>{section.body}</p>
+                {section.items && (
+                  <ul>
+                    {section.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
+            {article.faq && (
+              <section className="guide-section">
+                <h2>Frequently asked questions</h2>
+                {article.faq.map((faq) => (
+                  <div className="guide-faq" key={faq.question}>
+                    <h3>{faq.question}</h3>
+                    <p>{faq.answer}</p>
+                  </div>
+                ))}
+              </section>
+            )}
+            {article.relatedLinks && (
+              <section className="guide-section guide-references">
+                <h2>Referenced companies, products and industry information</h2>
+                <p>
+                  These are external research references, not listings of platform members or
+                  verified supply offers. Product pages do not by themselves establish the
+                  manufacturing location of a particular order.
+                </p>
+                <ul>
+                  {article.relatedLinks.map((link) => (
+                    <li key={link.url}>
+                      <span className="reference-kind">{link.kind}</span>
+                      <a href={link.url} target="_blank" rel="noreferrer">
+                        {link.label} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {article.sources && (
+              <section className="guide-section guide-references">
+                <h2>Sources and verification notes</h2>
+                <p>
+                  Public sources checked on{' '}
+                  <time dateTime={article.updatedAt}>{article.updatedAt}</time>. Supplier statements
+                  are attributed to the supplier and have not been independently audited. Editorial
+                  images on this page do not depict or identify the referenced companies’ products.
+                </p>
+                <ol>
+                  {article.sources.map((source) => (
+                    <li key={source.url}>
+                      <a href={source.url} target="_blank" rel="noreferrer">
+                        {source.title} ↗
+                      </a>
+                      {source.note && <p>{source.note}</p>}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+            <p className="guide-scope">
+              General editorial guidance. Confirm product specifications, capabilities and
+              commercial terms with the responsible supplier. This guide is not an individual
+              supplier endorsement, inspection report or legal opinion.
+            </p>
           </div>
+        </div>
+        <div className="article-actions">
+          <a className="text-link" href={url(locale, 'news')}>
+            {t(locale, 'news')}
+            <Icon />
+          </a>
+          <a className="text-link" href={url(locale, 'oem')}>
+            {t(locale, 'oem')}
+            <Icon />
+          </a>
+          <button
+            className="plain-button"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(window.location.href);
+                setCopied(true);
+              } catch {
+                setCopied(false);
+              }
+            }}
+          >
+            {t(locale, copied ? 'copied' : 'copyLink')}
+          </button>
         </div>
         <a className="text-link" href={url(locale, 'contact')}>
           {t(locale, 'sendInquiry')}
@@ -932,14 +1122,16 @@ function News({ locale, id }: { locale: Locale; id?: string }) {
         locale={locale}
         eyebrow="JOURNAL & INSIGHTS"
         title={t(locale, 'newsTitle')}
-        description={t(locale, 'newsIntro')}
+        description={t(locale, 'guidesIntro')}
       />
       <section className="container listing-section">
         {locale !== 'en' && <p className="translation-note">{t(locale, 'englishFallback')}</p>}
         <div className="article-grid">
-          {articles.map((a) => (
-            <ArticleCard key={a.id} article={a} locale={locale} />
-          ))}
+          {articles
+            .filter((a) => a.approved)
+            .map((a) => (
+              <ArticleCard key={a.id} article={a} locale={locale} />
+            ))}
         </div>
       </section>
     </>
@@ -1025,20 +1217,22 @@ function Search({ locale }: { locale: Locale }) {
   const { filters, update, clear } = useFilters();
   const q = filters.q.toLocaleLowerCase().trim();
   const foundProducts = q
-    ? products.filter((p) =>
+    ? catalogueProducts(locale).filter((p) =>
         `${productName(locale, p)} ${p.model} ${supplierFor(p).name} ${brands.find((b) => b.id === p.brandId)?.name || ''}`
           .toLocaleLowerCase()
           .includes(q),
       )
     : [];
   const foundManufacturers = q
-    ? manufacturers.filter((m) =>
+    ? catalogueManufacturers(locale).filter((m) =>
         `${m.name} ${m.categories.map((c) => categoryName(locale, c)).join(' ')}`
           .toLocaleLowerCase()
           .includes(q),
       )
     : [];
-  const foundBrands = q ? brands.filter((b) => b.name.toLocaleLowerCase().includes(q)) : [];
+  const foundBrands = q
+    ? catalogueBrands(locale).filter((b) => b.name.toLocaleLowerCase().includes(q))
+    : [];
   return (
     <>
       <PageIntro

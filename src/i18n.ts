@@ -12,7 +12,135 @@ export const languages: Record<Locale, { name: string; dir: 'ltr' | 'rtl' }> = {
   it: { name: 'Italiano', dir: 'ltr' },
 };
 
+const sourcingCopy = {
+  en: {
+    catalogueStatus:
+      'Supplier catalogue in preparation · Demonstration records are clearly labelled.',
+    demoCatalogue: 'View the demonstration catalogue',
+    procurementGuide: 'Footwear sourcing guides',
+    editorialImageNote:
+      'Illustrative footwear photography; not a supplier offer or manufacturing evidence.',
+    sourcingHeading: 'Women’s footwear sourcing in Huidong.',
+    sourcingIntro:
+      'Prepare your next footwear project with practical guidance on suppliers, OEM and ODM development, sampling and procurement. Approved supplier records will be added as their information is confirmed.',
+    sourcingChecklistTitle: 'Start with a clear sourcing brief.',
+    sourcingChecklistIntro:
+      'Define your market, product requirements and quantities before comparing suppliers. These steps help structure a procurement conversation; capabilities and terms vary by business.',
+    guidesIntro:
+      'Practical editorial guides to footwear sourcing, supplier assessment and sample development. They provide general preparation advice, not individual supplier verification.',
+  },
+  es: {
+    catalogueStatus:
+      'Catálogo de proveedores en preparación · Los registros de demostración están identificados.',
+    demoCatalogue: 'Ver el catálogo de demostración',
+    procurementGuide: 'Guías de abastecimiento de calzado',
+    editorialImageNote:
+      'Fotografía ilustrativa de calzado; no es una oferta ni una prueba de capacidad de fabricación.',
+    sourcingHeading: 'Abastecimiento de calzado femenino en Huidong.',
+    sourcingIntro:
+      'Prepara tu próximo proyecto con orientación práctica sobre proveedores, desarrollo OEM y ODM, muestras y compras. Añadiremos proveedores aprobados cuando se confirme su información.',
+    sourcingChecklistTitle: 'Empieza con un brief de compra claro.',
+    sourcingChecklistIntro:
+      'Define el mercado, los requisitos del producto y las cantidades antes de comparar proveedores. Estos pasos ayudan a organizar la consulta; las capacidades y condiciones varían según la empresa.',
+    guidesIntro:
+      'Guías editoriales sobre abastecimiento de calzado, evaluación de proveedores y desarrollo de muestras. Ofrecen orientación general, no verificación de proveedores individuales.',
+  },
+  pt: {
+    catalogueStatus:
+      'Catálogo de fornecedores em preparação · Registros de demonstração estão identificados.',
+    demoCatalogue: 'Ver o catálogo de demonstração',
+    procurementGuide: 'Guias de fornecimento de calçados',
+    editorialImageNote:
+      'Fotografia ilustrativa de calçados; não é uma oferta nem comprovação de capacidade produtiva.',
+    sourcingHeading: 'Fornecimento de calçados femininos em Huidong.',
+    sourcingIntro:
+      'Prepare seu próximo projeto com orientações sobre fornecedores, desenvolvimento OEM e ODM, amostras e compras. Fornecedores aprovados serão incluídos após a confirmação das informações.',
+    sourcingChecklistTitle: 'Comece com um briefing de compra claro.',
+    sourcingChecklistIntro:
+      'Defina o mercado, os requisitos do produto e as quantidades antes de comparar fornecedores. Estas etapas organizam a conversa; capacidades e condições variam por empresa.',
+    guidesIntro:
+      'Guias editoriais sobre fornecimento de calçados, avaliação de fornecedores e desenvolvimento de amostras. São orientações gerais, não verificação individual de fornecedores.',
+  },
+  fr: {
+    catalogueStatus:
+      'Catalogue fournisseurs en préparation · Les exemples de démonstration sont identifiés.',
+    demoCatalogue: 'Voir le catalogue de démonstration',
+    procurementGuide: 'Guides d’approvisionnement en chaussures',
+    editorialImageNote:
+      'Photographie illustrative de chaussures ; ni offre fournisseur ni preuve de capacité de fabrication.',
+    sourcingHeading: 'S’approvisionner en chaussures pour femmes à Huidong.',
+    sourcingIntro:
+      'Préparez votre projet avec des conseils sur les fournisseurs, le développement OEM et ODM, les échantillons et les achats. Les fournisseurs approuvés seront ajoutés après confirmation de leurs informations.',
+    sourcingChecklistTitle: 'Commencez par un cahier des charges clair.',
+    sourcingChecklistIntro:
+      'Définissez le marché, les exigences produit et les quantités avant de comparer les fournisseurs. Ces étapes structurent les échanges ; capacités et conditions varient selon l’entreprise.',
+    guidesIntro:
+      'Guides éditoriaux sur l’approvisionnement, l’évaluation des fournisseurs et les échantillons. Ils fournissent des conseils généraux, sans vérifier un fournisseur particulier.',
+  },
+  de: {
+    catalogueStatus:
+      'Lieferantenkatalog in Vorbereitung · Demonstrationsdatensätze sind gekennzeichnet.',
+    demoCatalogue: 'Demonstrationskatalog ansehen',
+    procurementGuide: 'Leitfäden zur Schuhbeschaffung',
+    editorialImageNote:
+      'Illustrative Schuhfotografie; kein Lieferangebot und kein Nachweis einer Fertigungskapazität.',
+    sourcingHeading: 'Damenschuhe aus Huidong beschaffen.',
+    sourcingIntro:
+      'Bereiten Sie Ihr Projekt mit Hinweisen zu Lieferanten, OEM- und ODM-Entwicklung, Mustern und Beschaffung vor. Freigegebene Lieferanten werden nach Bestätigung ihrer Angaben ergänzt.',
+    sourcingChecklistTitle: 'Mit einem klaren Beschaffungsbriefing beginnen.',
+    sourcingChecklistIntro:
+      'Definieren Sie Zielmarkt, Produktanforderungen und Mengen, bevor Sie Lieferanten vergleichen. Diese Schritte strukturieren das Gespräch; Leistungen und Bedingungen sind unternehmensabhängig.',
+    guidesIntro:
+      'Redaktionelle Leitfäden zu Schuhbeschaffung, Lieferantenprüfung und Musterentwicklung. Sie bieten allgemeine Hinweise, keine Verifizierung einzelner Lieferanten.',
+  },
+  ar: {
+    catalogueStatus: 'كتالوج الموردين قيد الإعداد · سجلات العرض التوضيحي مميزة بوضوح.',
+    demoCatalogue: 'عرض الكتالوج التوضيحي',
+    procurementGuide: 'أدلة توريد الأحذية',
+    editorialImageNote: 'صور أحذية توضيحية؛ ليست عرض توريد أو دليلاً على القدرة التصنيعية.',
+    sourcingHeading: 'توريد الأحذية النسائية من هويدونغ.',
+    sourcingIntro:
+      'حضّر مشروعك بإرشادات عملية حول الموردين وتطوير OEM وODM والعينات والمشتريات. ستُضاف سجلات الموردين المعتمد نشرها بعد تأكيد معلوماتهم.',
+    sourcingChecklistTitle: 'ابدأ بموجز شراء واضح.',
+    sourcingChecklistIntro:
+      'حدّد السوق ومتطلبات المنتج والكميات قبل مقارنة الموردين. تساعد هذه الخطوات في تنظيم النقاش؛ وتختلف القدرات والشروط بين الشركات.',
+    guidesIntro:
+      'أدلة تحريرية حول توريد الأحذية وتقييم الموردين وتطوير العينات. تقدم إرشادات عامة وليست تحققاً من مورد بعينه.',
+  },
+  ru: {
+    catalogueStatus: 'Каталог поставщиков готовится · Демонстрационные записи отмечены.',
+    demoCatalogue: 'Посмотреть демонстрационный каталог',
+    procurementGuide: 'Руководства по закупке обуви',
+    editorialImageNote:
+      'Иллюстративные фотографии обуви; не предложение поставщика и не подтверждение производственных возможностей.',
+    sourcingHeading: 'Закупка женской обуви в Хуэйдуне.',
+    sourcingIntro:
+      'Подготовьте проект с помощью рекомендаций по поставщикам, OEM и ODM, образцам и закупкам. Одобренные записи поставщиков будут добавлены после подтверждения сведений.',
+    sourcingChecklistTitle: 'Начните с чёткого закупочного задания.',
+    sourcingChecklistIntro:
+      'Определите рынок, требования к товару и объём до сравнения поставщиков. Эти шаги помогут организовать обсуждение; возможности и условия зависят от компании.',
+    guidesIntro:
+      'Редакционные руководства по закупке обуви, оценке поставщиков и разработке образцов. Это общие рекомендации, а не проверка конкретного поставщика.',
+  },
+  it: {
+    catalogueStatus: 'Catalogo fornitori in preparazione · I dati dimostrativi sono identificati.',
+    demoCatalogue: 'Visualizza il catalogo dimostrativo',
+    procurementGuide: 'Guide all’approvvigionamento di calzature',
+    editorialImageNote:
+      'Fotografie illustrative di calzature; non costituiscono un’offerta né una prova di capacità produttiva.',
+    sourcingHeading: 'Approvvigionamento di calzature da donna a Huidong.',
+    sourcingIntro:
+      'Prepara il tuo progetto con indicazioni su fornitori, sviluppo OEM e ODM, campioni e acquisti. I fornitori approvati saranno aggiunti dopo la conferma delle informazioni.',
+    sourcingChecklistTitle: 'Inizia con un brief di acquisto chiaro.',
+    sourcingChecklistIntro:
+      'Definisci mercato, requisiti del prodotto e quantità prima di confrontare i fornitori. Questi passaggi strutturano il dialogo; capacità e condizioni variano per azienda.',
+    guidesIntro:
+      'Guide editoriali su approvvigionamento, valutazione dei fornitori e sviluppo dei campioni. Offrono indicazioni generali, non verifiche di singoli fornitori.',
+  },
+};
+
 const en = {
+  ...sourcingCopy.en,
   home: 'Home',
   about: 'About Huidong',
   manufacturers: 'Manufacturers',
@@ -204,6 +332,7 @@ export type TranslationKey = keyof typeof en;
 type Dictionary = Record<TranslationKey, string>;
 
 const es: Dictionary = {
+  ...sourcingCopy.es,
   home: 'Inicio',
   about: 'Sobre Huidong',
   manufacturers: 'Fabricantes',
@@ -393,6 +522,7 @@ const es: Dictionary = {
 };
 
 const pt: Dictionary = {
+  ...sourcingCopy.pt,
   home: 'Início',
   about: 'Sobre Huidong',
   manufacturers: 'Fabricantes',
@@ -582,6 +712,7 @@ const pt: Dictionary = {
 };
 
 const fr: Dictionary = {
+  ...sourcingCopy.fr,
   home: 'Accueil',
   about: 'À propos de Huidong',
   manufacturers: 'Fabricants',
@@ -773,6 +904,7 @@ const fr: Dictionary = {
 };
 
 const de: Dictionary = {
+  ...sourcingCopy.de,
   home: 'Startseite',
   about: 'Über Huidong',
   manufacturers: 'Hersteller',
@@ -964,6 +1096,7 @@ const de: Dictionary = {
 };
 
 const ar: Dictionary = {
+  ...sourcingCopy.ar,
   home: 'الرئيسية',
   about: 'عن هويدونغ',
   manufacturers: 'المصنّعون',
@@ -1141,6 +1274,7 @@ const ar: Dictionary = {
 };
 
 const ru: Dictionary = {
+  ...sourcingCopy.ru,
   home: 'Главная',
   about: 'О Хуэйдуне',
   manufacturers: 'Производители',
@@ -1325,6 +1459,7 @@ const ru: Dictionary = {
 };
 
 const it: Dictionary = {
+  ...sourcingCopy.it,
   home: 'Home',
   about: 'Huidong',
   manufacturers: 'Produttori',

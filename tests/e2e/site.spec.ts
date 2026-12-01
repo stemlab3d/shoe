@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { geoArticles } from '../../src/data/geo-articles';
 
 async function fillInquiry(page: Page) {
   await page.getByLabel('Full name').fill('Sample Buyer');
@@ -17,12 +18,16 @@ test('homepage is pre-rendered and hydrates without errors', async ({ page, requ
   });
   const response = await request.get('/en/');
   const html = await response.text();
-  expect(html).toContain('Thoughtfully made. Globally connected.');
+  expect(html).toContain('Women’s footwear sourcing in Huidong.');
   expect(html).toContain('hreflang="ar"');
-  expect(html).toContain('noindex, follow');
+  expect(html).toContain('index, follow, max-image-preview:large');
+  expect(html).not.toContain('DEMO-001');
+  expect(html).not.toContain('Atelier 01');
   await page.goto('/en/');
-  await expect(page.locator('h1')).toContainText('Thoughtfully made.');
-  await expect(page.locator('.product-card')).toHaveCount(6);
+  await expect(page.locator('h1')).toContainText('Women’s footwear sourcing in Huidong.');
+  await expect(page.locator('.product-card')).toHaveCount(0);
+  await expect(page.locator('.supplier-card')).toHaveCount(0);
+  await expect(page.locator('.article-card')).toHaveCount(3);
   await page.screenshot({ path: 'test-results/home-desktop.png', fullPage: true });
   expect(errors).toEqual([]);
 });
@@ -141,7 +146,55 @@ test('every locale renders localized core pages and real static metadata', async
     await expect(page.locator('form')).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      `https://huidong-shoes.example/${locale}/contact/`,
+      `https://www.huidongshoes.com/${locale}/contact/`,
     );
   }
+});
+
+test('ten GEO guides render factual references, citations and English-only indexing', async ({
+  page,
+}) => {
+  await page.goto('/en/news/');
+  await expect(page.locator('.article-card')).toHaveCount(13);
+  for (const article of geoArticles) {
+    await page.goto(`/en/news/${article.id}/`);
+    await expect(page.locator('h1')).toHaveText(article.title);
+    await expect(page.locator('.article-byline')).toContainText('2026-12-02');
+    await expect(
+      page.getByRole('heading', { name: 'Sources and verification notes' }),
+    ).toBeVisible();
+    expect(await page.locator('.reference-kind').count()).toBeGreaterThanOrEqual(3);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/);
+    const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(
+      schemas.map((text) => JSON.parse(text)).find((schema) => schema['@type'] === 'Article')
+        .citation,
+    ).toEqual(article.sources!.map((source) => source.url));
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/en/news/${geoArticles[0].id}/`);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
+  await page.screenshot({ path: 'test-results/geo-guide-mobile.png', fullPage: true });
+  await page.goto(`/ar/news/${geoArticles[0].id}/`);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+  await expect(page.locator('link[hreflang]')).toHaveCount(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    `https://www.huidongshoes.com/en/news/${geoArticles[0].id}/`,
+  );
+});
+
+test('category headings reflect the category and demo pages stay out of sitemap', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/en/products/sandals/');
+  await expect(page.locator('h1')).toHaveText('Sandals');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).toContain('https://www.huidongshoes.com/en/');
+  expect(sitemap).not.toContain('epure-01');
+  expect(sitemap).not.toContain('/products/sandals/');
 });

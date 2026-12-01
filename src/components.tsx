@@ -104,6 +104,9 @@ export const nav: { path: string; key: TranslationKey }[] = [
   { path: 'news', key: 'news' },
 ];
 export function Header({ locale, path }: { locale: Locale; path: string }) {
+  const cataloguePage = ['products', 'manufacturers', 'brands', 'search'].includes(
+    path.split('/')[0],
+  );
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -124,7 +127,7 @@ export function Header({ locale, path }: { locale: Locale; path: string }) {
       {site.preview && (
         <div className="preview-bar">
           <span className="status-dot" />
-          {t(locale, 'previewNotice')}
+          {t(locale, cataloguePage ? 'previewNotice' : 'catalogueStatus')}
         </div>
       )}
       <header className="header">
